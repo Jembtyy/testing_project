@@ -1,0 +1,64 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+Documentation	Issue Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+
+Pre Condition	User must be logged in AND a project must already be created by the user 
+Post Condition	Close All Browsers
+Tags Issue, TS-4-Issue
+
+#******************* Common Variables ********************
+
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+IssueURL=					https://gitlab.com/group-slug-here/project-slug-here
+Issue_Title=                First Issue
+Issue_Description=          This is the first issue description.
+Updated_Issue_Title=        Updated Issue Title
+Second_Issue_Title=         Updated Issue Title
+Empty=
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# Positive Test
+
+Create Issue
+    Navigate To Project IssueURL Page
+    Click New Issue Button
+    Input Issue Title        Issue_Title
+    Input Issue Description  Issue_Description
+    Submit New Issue Form
+    Verify Page Should Contain Issue created just now by owner Message
+    Verify Page Should Contain Issue_Title
+
+Update Name Of Issue
+    Navigate To Existing Issue Page    Issue_Title
+    Click Edit Issue Button
+    Input Issue Title    Updated_Issue_Title
+    Save Issue Changes
+    Verify Page Should Contain changed title from First Issue to Updated Issue Title right now Message
+    Verify Page Should Contain Updated_Issue_Title
+	
+Create Second Issue With Previous Updated Name
+    Navigate To Project Issues Page
+    Click New Item Button
+    Input Issue Title        Second_Issue_Title
+    Input Issue Description  Issue_Description
+    Submit New Issue Form
+    Verify Page Should Contain Issue Created Message
+    Verify Page Should Contain Second_Issue_Title
+
+Delete First Issue
+    Navigate To Existing Issue Page    Updated_Issue_Title
+    Click Delete Issue Button
+    Confirm Delete Issue
+    Navigate To Project Issues Page
+    Verify Page Should Not Contain    Updated_Issue_Title

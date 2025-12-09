@@ -1,0 +1,82 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Dcocumentation e.g. Project Test scenario. CRUD Operation: Create, Read, Update, Delete
+
+Documentation	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition	 User Should Be Logged In
+Post Condition	 Close All Browsers
+Tags	Project, TS-3-Project
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+Blank_Project_URL= 		https://gitlab.com/projects/new#blank_project
+Template_Project_URL=   https://gitlab.com/projects/new#create_from_template
+Valid_Project_Name=     First project
+Valid_Project_URL=		jembty-group
+Updated_Project_Name=   Updated Project Name
+Template_Project_Name=  Template Project
+Empty= 
+
+
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+
+# Positive Tests
+Create Blank Project
+    Navigate To Blank Project URL Page
+    Input Project Name    Valid_Project_Name
+	Input Project URL	  Valid_Project_URL
+    Submit Project Creation Form
+    Verify Page Should Contain Project 'First project' Was Successfully Created
+
+Create Template Project
+    Navigate To Template Project URL Page
+    Select Template Project Type
+    Input Project Name    Template_Project_Name
+	Input Project URL	  Valid_Project_URL
+    Submit Project Creation Form
+    Verify Page Should Contain The project was successfully imported Message
+	
+Update Name Of Template Project
+    Navigate To Existing Project Page    Template_Project_Name
+    Click tree dots to Edit Project Settings
+    Input Project Name    Updated_Project_Name
+    Save changes
+    Verify Page Should Contain Project 'Updated Project Name' was successfully updated Message
+
+Delete Template Project
+    Navigate To Existing Project Page    Updated_Project_Name
+    Click tree dots to Delete Project Button
+    Confirm Project Deletion with writing its name
+	Press Yes, delete project Button
+    Verify Page Should Contain Project Will be  Deleted on xxxx-xx-xx Message
+	
+	
+Validate That Message Is Showing Project Successfully Created
+    Navigate To Blank Project URL Page
+    Input Project Name    Valid_Project_Name
+	Input Project URL	  Valid_Project_URL
+    Submit Project Creation Form
+    Verify Page Should Contain Project 'First project' Was Successfully Created
+
+# Negative Test
+
+Create Blank Project With The Previous Same Name
+    Navigate To Blank Project URL Page
+    Input Project Name    Valid_Project_Name
+	Input Project URL	  Valid_Project_URL
+    Submit Project Creation Form
+    Verify Page Should Contain Project Name Has Already Been Taken Message
+

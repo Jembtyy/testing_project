@@ -1,0 +1,81 @@
+
+#******************** Settings ************************
+
+*** Settings ***
+
+# TODO: Write Documentation e.g. User Registration Test scenario with verification, valid and invalid credentials.
+
+Documentation	
+
+# TODO: Write Precondition, Postcondition, Tags
+
+Pre Condition	Open Browser
+Post Condition	Close All Browsers
+Tags	Register, TS-2-Register
+
+#******************* Common Variables ********************
+
+*** Variables ***
+
+# NOTE: Please Remove your login credential before uploading Assignments
+
+
+LoginUrl = https://gitlab.com/users/sign_up
+Valid_Username=    testuser123
+Valid_Email=       testuser123@example.com
+Valid_Password=    StrongPassword!123
+Empty= 
+
+#******************** Test Cases *************************
+
+*** Test Case ***
+
+# TODO: Write Positive and Negative Test Cases and Test Process steps (Think about possible test cases)
+
+# Positive Test 
+
+Register user with valid username and password 
+	Navigate To Registration Page    LoginUrl
+	Input First Name
+	Input Last Name
+	Input Username  Valid_Username
+	Input Email 	Valid_Email
+    Input Password  Valid_Password
+	Submit Registration Form
+    Verify Page Should Contain Confirmation Email Sent Message
+
+# Negative Test
+
+Register User With Same Above Username
+    Navigate To Registration Page    LoginUrl
+    Input Username    Username
+    Input Email       newEmail@example.com
+    Input Password    Valid_Password
+    Submit Registration Form
+    Verify Page Should Contain Username Has Already Been Taken Message
+
+Register User With Empty Password
+    Navigate To Registration Page    LoginUrl
+    Input Username    Valid_Username
+    Input Email       Valid_Email
+    Input Password    Empty
+    Submit Registration Form
+    Verify Page Should Contain Password Cannot Be Blank Message
+
+
+Register User With Invalid Email
+    Navigate To Registration Page    LoginUrl
+    Input Username    Valid_Username
+    Input Email       Invalid_Email
+    Input Password    Valid_Password
+    Submit Registration Form
+    Verify Page Should Contain Email Is Invalid Message
+
+Register User With Invalid Email
+    Navigate To Registration Page    LoginUrl
+    Input Username    Valid_Username
+    Input Email       Invalid_Email
+    Input Password    Valid_Password
+    Submit Registration Form
+    Verify Page Should Contain Email Is Invalid Message
+
